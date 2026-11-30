@@ -1,0 +1,20 @@
+cabal-version:      3.0
+name:               AnalisadorTextual
+version:            0.1.0.0
+license:            MIT
+license-file:       LICENSE
+author:             Pedro N, Joao R, Marco F, Leonardo P
+maintainer:         itiropedro@gmail.com
+category:           Text
+build-type:         Simple
+extra-doc-files:    CHANGELOG.md
+
+common warnings
+    ghc-options: -Wall
+
+executable analisador
+    main-is:          Main.hs
+    other-modules:    TextProcessor
+    build-depends:    base >= 4.14 && < 5
+    hs-source-dirs:   app
+    default-language: Haskell2010
