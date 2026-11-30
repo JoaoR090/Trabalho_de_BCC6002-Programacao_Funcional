@@ -3,6 +3,7 @@ module TextProcessor where
 import Data.Char
 import Data.List (sortOn)
 import Data.Ord (Down(..))
+import Data.Fixed (Centi)
 
 contaPalavras :: String -> Int
 contaPalavras texto = length (words texto)
@@ -48,9 +49,7 @@ normalizacao texto = go texto
             | isControl x = go rest
             | otherwise = go rest
 
-frequenciaRelativa :: [(String, Int)] -> Int -> [(String, Float)]
+frequenciaRelativa :: [(String, Int)] -> Int -> [(String, Centi)]
 frequenciaRelativa _ 0 = []
-frequenciaRelativa lista total = go lista []
-    where
-        go [] frequencia = reverse frequencia
-        go (x : rest) frequencia = go rest ((fst x, fromIntegral (snd x) / fromIntegral total) : frequencia)
+frequenciaRelativa lista total =
+    [ (palavra, realToFrac ((fromIntegral qtd / fromIntegral total) * 100 :: Double)) | (palavra, qtd) <- lista]

@@ -1,6 +1,7 @@
 import System.Environment (getArgs)
 import System.Exit (exitFailure)
 import System.IO (hPutStrLn, stderr)
+import Text.Read (readMaybe)
 import TextProcessor
 
 data SourceType = File | Text
@@ -38,12 +39,17 @@ parseArgs = go defaultOptions
         go _ ["--text"] = Left "--text precisa de um texto"
         go _ (x : _) = Left ("argumento desconhecido: " ++ x)
 
-printaListaAteN :: Show a => [(String, a)] -> Int -> IO ()
-printaListaAteN _ n | n <= 0 = return ()
-printaListaAteN [] _ = return ()
-printaListaAteN ((palavra, vezes) : rest) n = do
-    putStrLn (palavra ++ ", " ++ show vezes)
-    printaListaAteN rest (n - 1)
+printaListaAteN :: (Show a, RealFrac a) => [(String, a)] -> Int -> Bool -> IO ()
+printaListaAteN _ n _ | n <= 0 = return ()
+printaListaAteN [] _ _ = return ()
+printaListaAteN ((palavra, vezes) : rest) n freqRel = do
+    let valorFormatado = if freqRel 
+                         then show vezes ++ "%" 
+                         -- Agora o Haskell sabe que 'vezes' pode ser arredondado/truncado
+                         else show (truncate (fromIntegral (round vezes) :: Double) :: Int)
+                         
+    putStrLn (palavra ++ ", " ++ valorFormatado)
+    printaListaAteN rest (n - 1) freqRel
 
 main :: IO ()
 main = do
@@ -78,8 +84,14 @@ main = do
             putStrLn "Quantas palavras deseja visualizar?"
             resposta <- getLine
 
-            let quantidade = read resposta :: Int
+            let quantidade = if null resposta
+                    then palavrasTotal
+                    else case readMaybe resposta of
+                            Just n  -> n
+                            Nothing -> palavrasTotal
 
-            let resultado = if freqRel options then frequenciaRelativa palavraVezesOrdenada palavrasTotal else map (\(palavra, vezes) -> (palavra, fromIntegral vezes)) palavraVezesOrdenada
+            let resultado = if freqRel options 
+                then frequenciaRelativa palavraVezesOrdenada palavrasTotal 
+                else map (\(palavra, vezes) -> (palavra, realToFrac vezes)) palavraVezesOrdenada
 
-            printaListaAteN resultado quantidade
+            printaListaAteN resultado quantidade (freqRel options)
