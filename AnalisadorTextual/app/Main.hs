@@ -45,7 +45,6 @@ printaListaAteN [] _ _ = return ()
 printaListaAteN ((palavra, vezes) : rest) n freqRel = do
     let valorFormatado = if freqRel 
                          then show vezes ++ "%" 
-                         -- Agora o Haskell sabe que 'vezes' pode ser arredondado/truncado
                          else show (truncate (fromIntegral (round vezes) :: Double) :: Int)
                          
     putStrLn (palavra ++ ", " ++ valorFormatado)
