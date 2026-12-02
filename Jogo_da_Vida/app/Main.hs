@@ -1,3 +1,6 @@
+import System.Environment (getArgs)
+import Control.Concurrent (threadDelay)
+
 -- 0 é morto, 1 é vivo
 criarMatriz y x = replicate y (replicate x 0)
 
@@ -60,3 +63,62 @@ proximaGeracao matriz =
             ) [0 .. limite_col]) [0 .. limite_linha]
     in
         novaMatriz
+
+gerarVetor linha =
+    if null linha then
+      []
+    else
+      if (head linha) == "0" then
+        0 : gerarVetor (tail linha)
+      else
+        1 : gerarVetor (tail linha)
+
+gerarMatriz texto =
+    if null texto then
+      []
+    else
+      gerarVetor (words (head texto)) : gerarMatriz (tail texto)
+
+imprimirVetor vetor =
+    if null vetor then
+        putStrLn ""
+    else do
+      if (head vetor) == 0 then
+        putStr "  "
+      else
+        putStr "■ "
+      imprimirVetor (tail vetor)
+
+imprimirMatriz matriz =
+    if null matriz then
+      return ()
+    else do
+      imprimirVetor (head matriz)
+      imprimirMatriz (tail matriz)
+
+imprimirGeracao matriz geracao = do
+  -- IA
+  putStr "\ESC[2J\ESC[H"
+  putStrLn ("Gerações restantes: " ++ show geracao)
+  imprimirMatriz matriz
+  threadDelay 175000
+  -- FIM IA
+
+  if geracao == 0 then
+    return() 
+  else
+    imprimirGeracao (proximaGeracao matriz) (geracao - 1)
+
+main :: IO ()
+
+main = do 
+  grid <- readFile "grid.txt"
+  args <- getArgs
+
+  if length args < 1 then
+    putStrLn "Uso: Main.hs <geracoes>"
+  else do
+    let geracoes = read (args !! 0) :: Int
+
+    let matriz = gerarMatriz (lines grid)
+    imprimirGeracao matriz geracoes

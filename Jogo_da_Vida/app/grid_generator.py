@@ -3,7 +3,6 @@ from tkinter import filedialog, messagebox
 
 
 class CGoLGridEditor:
-
     def __init__(self, root):
         self.root = root
         self.root.title("Editor de Grid - Conway's Game of Life")
@@ -38,14 +37,12 @@ class CGoLGridEditor:
         )
         btn_resize.pack(side=tk.LEFT, padx=5)
 
-        btn_clear = tk.Button(
-            control_frame, text="Limpar", command=self.clear_grid
-        )
+        btn_clear = tk.Button(control_frame, text="Limpar", command=self.clear_grid)
         btn_clear.pack(side=tk.LEFT, padx=5)
 
         btn_save = tk.Button(
             control_frame,
-            text="Salvar Arquivo (.txt)",
+            text="Salvar Arquivo",
             command=self.save_to_file,
             bg="#4CAF50",
             fg="white",
@@ -138,17 +135,11 @@ class CGoLGridEditor:
                 self._set_cell(r, c, 0)
 
     def save_to_file(self):
-        filepath = filedialog.asksaveasfilename(
-            defaultextension=".txt",
-            filetypes=[("Arquivos de Texto", "*.txt"), ("Todos os arquivos", "*.*")],
-            title="Salvar Grid do CGoL",
-        )
+        filepath = "grid.txt"
         if not filepath:
             return
 
         with open(filepath, "w", encoding="utf-8") as f:
-            f.write(f"{self.cols}\n")
-            f.write(f"{self.rows}\n")
             for row in self.grid_data:
                 f.write(" ".join(map(str, row)) + "\n")
 
