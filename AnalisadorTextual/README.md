@@ -10,13 +10,11 @@ Um analisador de textos feito em **Haskell** com suporte a frequência absoluta 
 
 #### Pré-requisitos
 
-- GHC com bibliotecas estáticas (`ghc-static`) e Cabal instalados e disponíveis no terminal.
+- GHC instalado e disponível no terminal.
 - Verifique a instalação com:
 
 ```bash
 ghc --version
-cabal --version
-
 ```
 
 #### Passo a Passo
@@ -28,25 +26,21 @@ cd AnalisadorTextual
 ```
 
 
-2. Compile o executável:
+2. Execute diretamente, sem Cabal:
 ```bash
-cabal update
-cabal clean && cabal build
-
+runghc Main.hs --text "um texto de exemplo"
 ```
 
 
-3. Execute o programa passando os argumentos após `--`:
+Ou compile o executável:
 ```bash
-cabal run analisador -- --file examples/poema.txt
-
+ghc Main.hs -o analisador
 ```
 
-
-Ou passando um texto diretamente:
+Em seguida, execute passando os argumentos:
 ```bash
-cabal run analisador -- --text "um texto de exemplo"
-
+./analisador --file examples/poema.txt
+./analisador --text "um texto de exemplo"
 ```
 
 
@@ -71,7 +65,7 @@ cabal run analisador -- --text "um texto de exemplo"
 #### Exemplo 1: Contagem simples a partir de texto direto
 
 ```bash
-$ cabal run analisador -- --text "As abelhas no cume habitam"
+$ ./analisador --text "As abelhas no cume habitam"
 Quantidade total de palavras: 5
 Quantas palavras deseja visualizar?
 as, 1
@@ -85,7 +79,7 @@ habitam, 1
 #### Exemplo 2: Arquivo com filtro de *stopwords*, ordenação alfabética e frequência relativa
 
 ```bash
-$ cabal run analisador -- --file examples/poema.txt --stopwords --sortAlf --freqRel
+$ ./analisador --file examples/poema.txt --stopwords --sortAlf --freqRel
 Quantidade total de palavras: 47
 Quantas palavras deseja visualizar?
 
@@ -126,36 +120,3 @@ volta, 2.12%
 água, 2.12%
 
 ```
-
----
-
-### Conceitos de Programação Funcional Aplicados
-
-O código foi desenvolvido aplicando os seguintes recursos funcionais exigidos:
-
-1. **Recursão (`Main.hs` e `TextProcessor.hs`)**
-* Utilizada em funções auxiliares (`go`) para percorrer listas de palavras, caracteres e argumentos de linha de comando, substituindo laços de repetição imperativos.
-
-2. **Funções Anônimas / *Lambdas* (`Main.hs` e `TextProcessor.hs`)**
-* Empregadas para verificações pontuais e mapeamentos rápidos de tuplas sem a necessidade de nomear funções auxiliares (ex: `\(palavra, _) -> palavra == x`).
-
-3. **Funções de Ordem Superior (`TextProcessor.hs`)**
-* Uso de funções nativas como `any`, `filter` e `sortOn` que recebem outras funções como parâmetro para processar coleções.
-
-4. **Map (`Main.hs`)**
-* Aplicação da transformação de tipos na conversão dos dados de contagem para exibição formatada.
-
-5. **Filter (`TextProcessor.hs`)**
-* Seleção e remoção limpa de elementos indesejados na filtragem de *stop words*.
-
-6. **Composição de Funções (`TextProcessor.hs`)**
-* Combinação de funções menores utilizando o operador de composição `.` (ex: `sortOn (Down . snd)`).
-
-7. **List Comprehensions (`TextProcessor.hs`)**
-* Construção declarativa da lista de frequências percentuais na função `frequenciaRelativa`.
-
-8. **Imutabilidade e Funções Puras (`Main.hs` e `TextProcessor.hs`)**
-* Ausência de estados mutáveis globais; as funções retornam novos valores baseados exclusivamente em seus argumentos, isolando os efeitos colaterais na camada `IO`.
-
-9. **Avaliação Preguiçosa / *Lazy Evaluation* (`Main.hs`)**
-* Avaliação de expressões sob demanda pelo motor do Haskell, otimizando o fluxo de leitura e exibição parcial de resultados.

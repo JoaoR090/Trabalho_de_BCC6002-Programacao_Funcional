@@ -43,10 +43,10 @@ printaListaAteN :: (Show a, RealFrac a) => [(String, a)] -> Int -> Bool -> IO ()
 printaListaAteN _ n _ | n <= 0 = return ()
 printaListaAteN [] _ _ = return ()
 printaListaAteN ((palavra, vezes) : rest) n freqRel = do
-    let valorFormatado = if freqRel 
-                         then show vezes ++ "%" 
+    let valorFormatado = if freqRel
+                         then show vezes ++ "%"
                          else show (truncate (fromIntegral (round vezes) :: Double) :: Int)
-                         
+
     putStrLn (palavra ++ ", " ++ valorFormatado)
     printaListaAteN rest (n - 1) freqRel
 
@@ -76,7 +76,9 @@ main = do
             let palavrasTotal = contaPalavras contentFinal
             let palavraVezes = contaPalavraVezes contentFinal
 
-            let palavraVezesOrdenada = if sortAlf options then ordenacaoLetra palavraVezes else ordenacaoFrequencia palavraVezes
+            let palavraVezesOrdenada = if sortAlf options
+                    then ordenacaoLetra palavraVezes
+                    else ordenacaoFrequencia palavraVezes
 
             putStrLn ("Quantidade total de palavras: " ++ show palavrasTotal)
 
@@ -89,8 +91,8 @@ main = do
                             Just n  -> n
                             Nothing -> palavrasTotal
 
-            let resultado = if freqRel options 
-                then frequenciaRelativa palavraVezesOrdenada palavrasTotal 
+            let resultado = if freqRel options
+                then frequenciaRelativa palavraVezesOrdenada palavrasTotal
                 else map (\(palavra, vezes) -> (palavra, realToFrac vezes)) palavraVezesOrdenada
 
             printaListaAteN resultado quantidade (freqRel options)
