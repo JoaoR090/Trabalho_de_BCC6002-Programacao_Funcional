@@ -1,5 +1,6 @@
 import System.Environment (getArgs)
 import Control.Concurrent (threadDelay)
+import System.IO (hFlush, stdout)
 
 -- 0 é morto, 1 é vivo
 criarMatriz y x = replicate y (replicate x 0)
@@ -103,12 +104,25 @@ imprimirGeracao matriz geracao = do
   threadDelay 175000
 
   if geracao == 0 then
-    return() 
+    return matriz
   else
     imprimirGeracao (proximaGeracao matriz) (geracao - 1)
 
-main :: IO ()
+executarLoop matriz geracoes = do
+  matrizAtualizada <- imprimirGeracao matriz geracoes
+  
+  putStr "\nDigite o número de próximas gerações (ou 0 para sair): "
+  hFlush stdout
+  entrada <- getLine
+  let novasGeracoes = read entrada :: Int
 
+  if novasGeracoes > 0 then
+    -- Avança 1 geração para não repetir a última tela parada e continua
+    executarLoop (proximaGeracao matrizAtualizada) (novasGeracoes - 1)
+  else
+    putStrLn "Simulação encerrada."
+
+main :: IO ()
 main = do 
   grid <- readFile "grid.txt"
   args <- getArgs
@@ -119,4 +133,5 @@ main = do
     let geracoes = read (args !! 0) :: Int
 
     let matriz = gerarMatriz (lines grid)
-    imprimirGeracao matriz geracoes
+    
+    executarLoop matriz geracoes
