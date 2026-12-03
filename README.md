@@ -1,5 +1,11 @@
 # BCC6002: Trabalho prático
 
+Integrantes:
+ - João Ricardo Zulato Reberti
+ - Marco Antônio Fragata Carneiro
+ - Leonardo dos Santos Pedro
+ - Pedro Itiro Nagao
+
 Este projeto implementa 2 projetos:
  - Analisador Textual.
  - Jogo da Vida.
