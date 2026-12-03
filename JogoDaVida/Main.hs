@@ -97,12 +97,10 @@ imprimirMatriz matriz =
       imprimirMatriz (tail matriz)
 
 imprimirGeracao matriz geracao = do
-  -- IA
   putStr "\ESC[2J\ESC[H"
   putStrLn ("Gerações restantes: " ++ show geracao)
   imprimirMatriz matriz
   threadDelay 175000
-  -- FIM IA
 
   if geracao == 0 then
     return() 
